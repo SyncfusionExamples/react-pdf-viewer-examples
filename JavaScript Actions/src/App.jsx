@@ -28,7 +28,7 @@ export default function App() {
 
     const numberField = {
       name: 'NumberField',
-      bounds: { X: 146, Y: 200, Width: 200, Height: 24 },
+      bounds: { X: 46, Y: 200, Width: 200, Height: 24 },
       pageNumber: 1,
       fontSize: 10,
       color: 'black',
@@ -53,7 +53,7 @@ export default function App() {
 
     const percentField = {
       name: 'PercentField',
-      bounds: { X: 146, Y: 300, Width: 200, Height: 24 },
+      bounds: { X: 46, Y: 300, Width: 200, Height: 24 },
       pageNumber: 1,
       fontSize: 10,
       color: 'black',
@@ -78,7 +78,7 @@ export default function App() {
 
     const specialField = {
       name: 'SpecialField',
-      bounds: { X: 146, Y: 400, Width: 200, Height: 24 },
+      bounds: { X: 46, Y: 400, Width: 200, Height: 24 },
       pageNumber: 1,
       fontSize: 10,
       color: 'black',
@@ -103,7 +103,7 @@ export default function App() {
 
     const maskField = {
       name: 'MaskField',
-      bounds: { X: 146, Y: 500, Width: 200, Height: 24 },
+      bounds: { X: 46, Y: 500, Width: 200, Height: 24 },
       pageNumber: 1,
       fontSize: 10,
       color: 'black',
@@ -137,7 +137,7 @@ export default function App() {
     // Number Format Dropdown
     const numberFormatDropDown = {
       name: 'NumberFormatDropDown',
-      bounds: { X: 446, Y: 200, Width: 200, Height: 24 },
+      bounds: { X: 546, Y: 200, Width: 200, Height: 24 },
       pageNumber: 1,
       fontSize: 10,
       color: 'black',
@@ -170,7 +170,7 @@ export default function App() {
     // Percentage Format Dropdown
     const percentageFormatDropDown = {
       name: 'PercentageFormatDropDown',
-      bounds: { X: 446, Y: 300, Width: 200, Height: 24 },
+      bounds: { X: 546, Y: 300, Width: 200, Height: 24 },
       pageNumber: 1,
       fontSize: 10,
       color: 'black',
@@ -203,7 +203,7 @@ export default function App() {
     // Special Format Dropdown
     const specialFormatDropDown = {
       name: 'SpecialFormatDropDown',
-      bounds: { X: 446, Y: 400, Width: 200, Height: 24 },
+      bounds: { X: 546, Y: 400, Width: 200, Height: 24 },
       pageNumber: 1,
       fontSize: 10,
       color: 'black',
@@ -233,7 +233,7 @@ export default function App() {
     // Custom Mask Format Dropdown
     const customMaskDropDown = {
       name: 'CustomMaskDropDown',
-      bounds: { X: 446, Y: 500, Width: 200, Height: 24 },
+      bounds: { X: 546, Y: 500, Width: 200, Height: 24 },
       pageNumber: 1,
       fontSize: 10,
       color: 'black',
@@ -260,6 +260,80 @@ export default function App() {
 
     viewer.formDesignerModule.addFormField('DropDown', customMaskDropDown);
   };
+  const addCalculateTextboxFields = () => {
+    const viewer = viewerRef.current;
+
+    if (!viewer) {
+      return;
+    }
+    // Add Quantity field
+    viewer.formDesignerModule.addFormField('Textbox', {
+      name: 'Quantity',
+      bounds: { X: 46, Y: 700, Width: 200, Height: 24 },
+      tooltip: 'Quantity',
+      pageNumber: 1
+    });
+
+    // Add Price field
+    viewer.formDesignerModule.addFormField('Textbox', {
+      name: 'Price',
+      bounds: { X: 46, Y: 800, Width: 200, Height: 24 },
+      tooltip: 'Price',
+      pageNumber: 1
+    });
+
+    viewer.formDesignerModule.addFormField('Textbox', {
+      name: 'Total',
+      bounds: { X: 46, Y: 900, Width: 200, Height: 24 },
+      pageNumber: 1,
+      actions: {
+        calculate: { script: 'AFSimple_Calculate("SUM", new Array("Quantity", "Price"))' }
+      }
+    });
+
+  };
+  const addCalculateDropDownFields = () => {
+    const viewer = viewerRef.current;
+
+    if (!viewer) {
+      return;
+    }
+    // Add Quantity field
+    viewer.formDesignerModule.addFormField('Textbox', {
+      name: 'Qty',
+      bounds: { X: 546, Y: 700, Width: 200, Height: 24 },
+      tooltip: 'Quantity',
+      value: '4',
+      pageNumber: 1
+    });
+
+    // Add Price field
+    viewer.formDesignerModule.addFormField('Textbox', {
+      name: 'Amount',
+      bounds: { X: 546, Y: 800, Width: 200, Height: 24 },
+      tooltip: 'Amount',
+      value: '12.5',
+      pageNumber: 1
+    });
+
+    // Add Size dropdown with calculation script
+    viewer.formDesignerModule.addFormField('DropDown', {
+      name: 'Size',
+      bounds: { X: 546, Y: 900, Width: 200, Height: 24 },
+      pageNumber: 1,
+      options: [
+        { itemName: 'Small', itemValue: 'S' },
+        { itemName: 'Large', itemValue: 'L' }
+      ],
+      actions: {
+        calculate: {
+          script: 'var total = AFMakeNumber(this.getField("Amount").value) * AFMakeNumber(this.getField("Qty").value);\n' +
+            'event.value = total > 100 ? "L" : "S";'
+        }
+      }
+    });
+
+  };
   return (
     <div>
       <div
@@ -275,6 +349,12 @@ export default function App() {
         </button>
         <button onClick={addFormatDropDownFields}>
           Add Format Dropdown Fields
+        </button>
+        <button onClick={addCalculateTextboxFields}>
+          Add Calculate Textbox Fields
+        </button>
+        <button onClick={addCalculateDropDownFields}>
+          Add Calculate Dropdown Fields
         </button>
       </div>
 
